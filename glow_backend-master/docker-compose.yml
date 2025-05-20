@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongodb:27017/auth_db
+      - JWT_SECRET=REDACTED_JWT_SECRET
+      - NGROK_URL=${NGROK_URL:-https://example.ngrok-free.app}
+      #- NODE_ENVrs=development # Added for clarity
+    volumes:
+      - .:/usr/src/app # Mount local code to container
+      - /usr/src/app/node_modules # Preserve container's node_modules
+      - ./uploads:/usr/src/app/uploads
+    command: npm run dev # Run nodemon via the dev script
+    networks:
+      - app-network
+    restart: unless-stopped # Auto restart if it crashes
+  # mongodb:
+  #   image: mongo:latest
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongodb_data:/data/db
+  #   networks:
+  #     - app-network
+  #   restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

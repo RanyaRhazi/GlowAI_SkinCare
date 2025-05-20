@@ -1,0 +1,74 @@
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>Glow AI: Your Personalized Skincare Solution</h1>
+      <p>AI-powered insights and routines tailored to your unique skin needs.</p>
+      <div class="cta-buttons">
+        <a href="#"><img src="/home/download_icons/download_on_google_play.svg" alt="Google Play"></a>
+        <a href="#"><img src="/home/download_icons/download_on_ios.svg" alt="App Store"></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="/home/carousel/step1.png" alt="Glow AI Illustration" />
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section id="steps" class="steps">
+    <h2>Explore Glow AI</h2>
+    <div class="steps-container">
+      <!-- Loop through steps -->
+      <div
+        class="step"
+        *ngFor="let step of steps; let i = index"
+        [class.active]="currentStep === i"
+      >
+        <h3>{{ step.title }}</h3>
+        <img [src]="step.image" [alt]="step.title">
+        <p>{{ step.description }}</p>
+      </div>
+    </div>
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div
+        *ngFor="let step of steps; let i = index"
+        class="dot"
+        [class.active]="currentStep === i"
+      ></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <h2>What Makes Glow AI Unique?</h2>
+    <div class="features-container">
+      <div class="feature">
+        <i class="fas fa-search"></i>
+        <h3>AI Skin Analysis</h3>
+        <p>Get precise insights powered by advanced AI.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-cogs"></i>
+        <h3>Customized Routines</h3>
+        <p>Skincare routines tailored to your unique needs.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Seamless Experience</h3>
+        <p>Effortless and intuitive app design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Connect with Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,66 @@
+/* Global Reset and Styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  background-color: #f9f9f9;
+  }
+  .landing-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  /* Reset margin/padding for common elements */
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit; /* Inherit box-sizing from body */
+  }
+  
+  /* Optional: Reset lists and links */
+  ul, ol, li {
+    list-style: none;
+  }
+  
+  a {
+    text-decoration: none; /* Remove underlines from links */
+  }
+
+// mobile tablet and desktop global styles 
+
+  // Global Breakpoints
+$mobile: 768px;
+$tablet: 1024px;
+
+// Visibility Utilities
+.desktop-only {
+  display: block;
+
+  @media (max-width: $tablet) { 
+    display: none; // Hide on tablet and mobile
+  }
+}
+
+.tablet {
+  display: none;
+
+  @media (min-width: $mobile + 1px) and (max-width: $tablet) { 
+    display: block; // Show only on tablets
+  }
+}
+
+.mobile {
+  display: none;
+
+  @media (max-width: $mobile) { 
+    display: block; // Show only on mobile
+  }
+}
+
+  
+  

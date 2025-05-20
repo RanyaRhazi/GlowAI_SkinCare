@@ -1,0 +1,48 @@
+<div class="demo-container">
+    <h1>Thank you for watching our demo!</h1>
+    <p class="subtitle">
+      We're excited to help you start your skincare AI journey.
+      Sign up below and we'll be in touch!
+    </p>
+  
+    <form
+      *ngIf="!submitted"
+      (ngSubmit)="sendFeedback()"
+      #demoForm="ngForm"
+      class="demo-form fade-in"
+      [class.fade-out]="formFadeOut"
+    >
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="formData.name"
+        placeholder="Your Name"
+        required
+      />
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="formData.email"
+        placeholder="Your Email"
+        required
+      />
+      <button type="submit" [disabled]="loading">
+        Sign Up for Free Demo
+      </button>
+    </form>
+  
+    <div *ngIf="submitted" class="thank-you fade-in">
+        <p class="success">🎉 Thanks for your interest!</p>
+        <div class="feedback-buttons">
+          <a href="https://app.yourglow.ai/" class="feedback-button" target="_blank">Test this Demo!</a>
+          <a href="/#contact" class="feedback-button">Give More Feedback</a>
+          <a href="/team" class="feedback-button">Meet the Team</a>
+        </div>
+      </div>
+      
+  
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  
+    <footer>💌 We'll reach out shortly. Stay glowing!</footer>
+  </div>
+  

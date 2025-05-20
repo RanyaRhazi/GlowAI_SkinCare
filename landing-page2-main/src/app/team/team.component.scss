@@ -1,0 +1,116 @@
+.team-section {
+  padding: 4rem 2rem;
+  background: #fffefc;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+
+  h2 {
+    font-size: 2rem;
+    color: #222;
+    margin-bottom: 1rem;
+  }
+
+  .team-intro,
+  .team-cred {
+    font-size: 1rem;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.6;
+  }
+
+  .team-members {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .member {
+    background: #f7faff;
+    border-left: 6px solid #43e97b;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      color: #333;
+      text-align: center;
+
+      span {
+        font-weight: normal;
+        color: #777;
+        font-size: 1rem;
+      }
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #444;
+      text-align: left;
+
+      strong {
+        color: #1a936f;
+      }
+    }
+  }
+
+  .college-logo {
+    max-width: 100px;
+    height: auto;
+    margin-bottom: 1rem;
+    filter: grayscale(100%);
+    opacity: 0.75;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+
+    &:hover {
+      filter: none;
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      max-width: 80px;
+    }
+  }
+
+  .linkedin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #0077b5;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      color: #005582;
+      transform: translateY(-2px);
+    }
+  }
+}
