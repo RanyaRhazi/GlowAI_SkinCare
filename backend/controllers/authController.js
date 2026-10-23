@@ -112,17 +112,17 @@ const forgotPassword = async (req, res) => {
 
         // Send email with OTP
         const transporter = nodemailer.createTransport({
-            host: 'email.easytimemanager.com',
-            port: 465,
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT || 465),
             secure: true, // use TLS
             auth: {
-                user: 'auth@yourglow.ai',
-                pass: 'REDACTED_SMTP_PASSWORD'
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS
             }
         });
 
         await transporter.sendMail({
-            from: 'auth@yourglow.ai',
+            from: process.env.SMTP_USER,
             to: user.email,
             subject: 'GlowAI - Password Reset Code',
             html: `

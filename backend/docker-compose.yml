@@ -9,10 +9,8 @@ services:
       - "5000:5000"
     environment:
       - PORT=5000
-      - MONGO_URI=mongodb://mongodb:27017/auth_db
-      - JWT_SECRET=REDACTED_JWT_SECRET
-      - NGROK_URL=${NGROK_URL:-https://example.ngrok-free.app}
-      #- NODE_ENVrs=development # Added for clarity
+    env_file:
+      - .env
     volumes:
       - .:/usr/src/app # Mount local code to container
       - /usr/src/app/node_modules # Preserve container's node_modules
