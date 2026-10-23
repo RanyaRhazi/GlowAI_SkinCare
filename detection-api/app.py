@@ -159,4 +159,5 @@ def draw_boxes():
 # Run the Flask app
 # ------------------------------------------------------------------------------
 if __name__ == "__main__":
-    app.run(debug=False, host="0.0.0.0", port=5000)
+    # The backend expects this service on port 8000 by default (NGROK_URL).
+    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))

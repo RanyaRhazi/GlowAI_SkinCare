@@ -24,10 +24,9 @@ The **Skincare Recommendation System API** is a Flask-based application that rec
 
 ### Steps
 
-1. Clone this repository:
+1. From the repository root:
 
    ```bash
-   git clone https://github.com/YourGlowAI/recommendation
    cd recommendation
    ```
 
@@ -42,7 +41,7 @@ The **Skincare Recommendation System API** is a Flask-based application that rec
 4. Run the Flask application:
 
    ```bash
-   python skincare_recommender.py
+   python skincare_recommendation.py
    ```
 
 5. The API will be accessible at:
