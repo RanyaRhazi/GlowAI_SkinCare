@@ -1,6 +1,6 @@
 # GlowAI: Skin Analysis and Skincare Recommendations
 
-GlowAI lets a user take a photo of their face and get back the skin conditions it detects, marked on the photo, plus suggested products and a routine. It won **2nd place and $1,000 CAD at the Seneca Polytechnic Startup Competition (December 2024)**.
+GlowAI lets a user take a photo of their face and get back the skin conditions it detects, marked on the photo, plus suggested products and a routine. It won **3rd place at the Seneca Polytechnic Startup Competition (2024)**.
 
 This repository holds the whole system: a Flutter mobile app, a Node.js backend, a YOLOv8 detection service, an ingredient-based product recommender and a landing page.
 
